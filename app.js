@@ -202,8 +202,12 @@
   function resolvePreviewUrl(url) {
     if (!url) return '';
     if (/^https?:\/\//i.test(url)) return url;
-    if (url.startsWith('/assets/')) return `/local-assets/${url.slice('/assets/'.length)}`;
     const base = (state.cos && state.cos.publicBaseUrl) || '';
+    if (url.startsWith('/assets/')) {
+      const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (isLocal) return `/local-assets/${url.slice('/assets/'.length)}`;
+      return base ? `${base.replace(/\/$/, '')}/${url.replace(/^\/+/, '')}` : url;
+    }
     return base ? `${base.replace(/\/$/, '')}/${url.replace(/^\/+/, '')}` : url;
   }
 
