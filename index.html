@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旅行捏捏 · 素材管理端 CMS</title>
+  <link rel="stylesheet" href="./styles.css?v=8" />
+</head>
+<body>
+  <!-- Login View -->
+  <div id="loginView" class="login-backdrop">
+    <form id="loginForm" class="login-card">
+      <div class="login-logo">🥐</div>
+      <h1>旅行捏捏 · 素材管理端</h1>
+      <p class="login-sub">直连腾讯云 COS · 省份 / 主题 / 参数 / 2D·3D·音频精细化管理</p>
+      <label class="field">
+        <span>账号</span>
+        <input id="loginUser" type="text" placeholder="owner 或 designer" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input id="loginPass" type="password" placeholder="请输入密码" autocomplete="current-password" required />
+      </label>
+      <div id="loginError" class="error-text"></div>
+      <button type="submit" class="btn btn-primary btn-block">登录管理端</button>
+    </form>
+  </div>
+
+  <!-- App Shell -->
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">🥐</span>
+        <div>
+          <div class="brand-title">旅行捏捏 · 素材管理端</div>
+          <div id="cosMeta" class="brand-sub">COS 连接中...</div>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <span id="draftBadge" class="pill pill-muted">草稿 v-</span>
+        <span id="pubBadge" class="pill pill-ok">线上 v-</span>
+        <span id="dirtyBadge" class="pill pill-warn hidden">有未保存改动</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnGlobalSettings" class="btn btn-ghost">公共设置</button>
+        <button id="btnCosBrowser" class="btn btn-ghost">COS 资源库</button>
+        <button id="btnSaveDraft" class="btn btn-secondary">保存草稿</button>
+        <button id="btnPublish" class="btn btn-primary">发布到线上</button>
+        <span id="userLabel" class="user-chip"></span>
+        <button id="btnLogout" class="btn btn-text">退出</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Sidebar: Provinces & Themes -->
+      <aside class="sidebar">
+        <div class="sidebar-section-head">
+          <span>城市 / 省份</span>
+          <button id="btnAddProvince" class="btn-mini">+ 新增城市</button>
+        </div>
+        <div id="provinceList" class="nav-list"></div>
+      </aside>
+
+      <!-- Main Editor -->
+      <main id="mainPanel" class="main-panel">
+        <div class="empty-state">请先从左侧选择省份或主题</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Container (3D preview / COS browser / confirm) -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-head">
+        <h3 id="modalTitle">预览</h3>
+        <button id="modalClose" class="btn-icon">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // Auto-switch API base: same-origin on localhost, Tencent SCF URL on GitHub Pages
+    window.CMS_API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? ''
+      : 'https://1317936443-3c7dogjpx9.ap-guangzhou.tencentscf.com';
+  </script>
+  <script src="./glbViewer.js?v=8"></script>
+  <script src="./app.js?v=8"></script>
+</body>
+</html>
