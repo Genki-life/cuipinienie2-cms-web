@@ -5,7 +5,7 @@
     draft: null,
     publishedMeta: null,
     dirty: false,
-    view: 'province', // 'province' | 'theme' | 'global'
+    view: 'province', // 'province' | 'theme' | 'global' | 'route'
     selectedProvinceId: null,
     selectedItemId: null,
     themeTab: 'params', // 'params' | 'assets' | 'audio'
@@ -352,6 +352,7 @@
       quizzes: [],
       items: [],
     });
+    saveRoute(landingRoute());
     state.selectedProvinceId = cleanId;
     state.view = 'province';
     markDirty();
@@ -1006,9 +1007,64 @@
     `;
   }
 
+  function landingRoute() {
+    const provinces = state.draft.provinces;
+    const ids = state.draft.featureFlags?.landingOrder;
+    const remaining = new Map(provinces.map(p => [p.id, p]));
+    const route = [];
+    for (const id of Array.isArray(ids) ? ids : []) {
+      if (remaining.has(id)) route.push(remaining.get(id));
+      remaining.delete(id);
+    }
+    return route.concat(Array.from(remaining.values()));
+  }
+
+  function saveRoute(route) {
+    (state.draft.featureFlags ||= {}).landingOrder = route.map(p => p.id);
+    markDirty();
+  }
+
+  function renderLandingOrder(panel) {
+    const route = landingRoute();
+    panel.innerHTML = `
+      <div class="panel-header"><div>
+        <h2>落地顺序</h2>
+        <div class="panel-header-sub">新旅程从第 1 站开始，最后一站之后回到首站。老玩家续玩时保留所在城市。</div>
+      </div></div>
+      <section class="card">
+        <h3>航线预览</h3>
+        <p aria-live="polite">${route.map(p => esc(p.name)).join(' → ') || '请先新增城市'}</p>
+        <div class="field-hint">新城市自动追加到末尾。调整后请保存草稿并发布，游戏启动读取新配置后生效。</div>
+      </section>
+      <section class="card route-list">
+        ${route.map((p, i) => `
+          <div class="audio-row" data-stop="${i}">
+            <span class="pill ${i ? 'pill-muted' : 'pill-ok'}">第 ${i + 1} 站</span>
+            <div class="stop-title"><strong>${esc(p.name)}</strong><div class="field-hint">${esc(p.cityTag)}</div></div>
+            <button class="btn-mini" data-move="first" ${i ? '' : 'disabled'}>设为首站</button>
+            <button class="btn-mini" data-move="up" ${i ? '' : 'disabled'}>↑ 上移</button>
+            <button class="btn-mini" data-move="down" ${i === route.length - 1 ? 'disabled' : ''}>↓ 下移</button>
+          </div>`).join('')}
+      </section>`;
+    panel.querySelectorAll('[data-move]').forEach(button => {
+      button.onclick = () => {
+        const from = Number(button.closest('[data-stop]').dataset.stop);
+        const action = button.dataset.move;
+        const to = action === 'first' ? 0 : from + (action === 'up' ? -1 : 1);
+        const [stop] = route.splice(from, 1);
+        route.splice(to, 0, stop);
+        saveRoute(route);
+        renderAll();
+      };
+    });
+  }
+
   function renderMain() {
     const panel = $('mainPanel');
-    if (state.view === 'global') {
+    $('btnLandingOrder').setAttribute('aria-pressed', String(state.view === 'route'));
+    if (state.view === 'route') {
+      renderLandingOrder(panel);
+    } else if (state.view === 'global') {
       panel.innerHTML = renderGlobalSettings();
       bindGlobalEvents();
     } else if (state.view === 'province') {
@@ -1050,6 +1106,7 @@
       delBtn.onclick = () => {
         if (!confirm(`确定删除城市「${prov.name}」及其下的 ${(prov.items || []).length} 个主题吗？（保存草稿后生效）`)) return;
         state.draft.provinces = state.draft.provinces.filter((p) => p.id !== prov.id);
+        saveRoute(landingRoute());
         state.selectedProvinceId = state.draft.provinces[0] ? state.draft.provinces[0].id : null;
         state.selectedItemId = null;
         markDirty();
@@ -1545,7 +1602,7 @@
           .map(
             (c) => `
           <div class="diff-row">
-            <span class="diff-field">${esc(c.field)}</span>
+            <span class="diff-field">${esc(c.field === 'landingOrder' ? '落地顺序' : c.field)}</span>
             <span><span class="diff-old">${esc(fmtDiffVal(c.before))}</span> → <span class="diff-new">${esc(fmtDiffVal(c.after))}</span></span>
           </div>`
           )
@@ -1564,7 +1621,7 @@
         bodyHtml += `<div class="diff-card" style="text-align:center;color:var(--muted);padding:24px;">当前草稿与线上 <code>themes/manifest.json</code> 完全一致，没有检测到变更。</div>`;
       } else {
         if (diff.flagChanges.length) {
-          bodyHtml += `<div class="diff-card"><div class="diff-card-head"><span class="diff-tag-mod">修改</span> 公共设置与飞行素材</div>${renderRows(diff.flagChanges)}</div>`;
+          bodyHtml += `<div class="diff-card"><div class="diff-card-head"><span class="diff-tag-mod">修改</span> 公共设置、落地顺序与飞行素材</div>${renderRows(diff.flagChanges)}</div>`;
         }
         diff.provinceDiffs.forEach((pd) => {
           const tag = pd.type === 'add' ? '<span class="diff-tag-add">新增城市</span>' : pd.type === 'remove' ? '<span class="diff-tag-del">删除城市</span>' : '<span class="diff-tag-mod">修改城市</span>';
@@ -1663,6 +1720,7 @@
   $('btnSaveDraft').onclick = saveDraft;
   $('btnPublish').onclick = publishDraft;
   $('btnCosBrowser').onclick = openCosBrowser;
+  $('btnLandingOrder').onclick = () => { state.view = 'route'; renderAll(); };
   $('btnGlobalSettings').onclick = () => { state.view = 'global'; renderAll(); };
   $('modalClose').onclick = closeModal;
   $('modalOverlay').onclick = (e) => { if (e.target === $('modalOverlay')) closeModal(); };

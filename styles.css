@@ -527,3 +527,10 @@ textarea { resize: vertical; min-height: 60px; }
   margin-top: 10px;
   border-top: 1px solid var(--border);
 }
+
+#btnLandingOrder { margin-bottom: 12px; }
+#btnLandingOrder[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary); }
+.route-list { display: grid; gap: 10px; }
+.route-list .audio-row { flex-wrap: wrap; padding: 14px; }
+.stop-title { flex: 1; min-width: 120px; }
+.route-list button:disabled { opacity: .38; cursor: default; }
