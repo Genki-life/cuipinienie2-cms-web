@@ -50,23 +50,23 @@
       open: true,
       fields: [
         { key: 'bunScaleX', label: '本体横向缩放 X', type: 'number', def: 1.18, step: 0.02, min: 0.5, max: 2.0, hint: '调大更宽扁，调小更窄圆' },
-        { key: 'bunScaleY', label: '本体高度缩放 Y', type: 'number', def: 0.80, step: 0.02, min: 0.4, max: 1.8, hint: '调大更高耸，调小变大福/扁面包' },
+        { key: 'bunScaleY', label: '本体高度缩放 Y', type: 'number', def: 0.8, step: 0.02, min: 0.4, max: 1.8, hint: '调大更高耸，调小变大福/扁面包' },
         { key: 'bunScaleZ', label: '本体纵深缩放 Z', type: 'number', def: 1.12, step: 0.02, min: 0.5, max: 2.0, hint: '控制前后厚度比例' },
         { key: 'flattenCoef', label: '底面压平系数', type: 'number', def: 0.14, step: 0.01, min: 0, max: 0.4, hint: '调大更贴合盘面，调小更圆润' },
-        { key: 'numPatches', label: '脆壳分片数量', type: 'number', def: 36, step: 1, min: 12, max: 72, hint: '越大碎壳越细密、捏碎次数越多' },
+        { key: 'numPatches', label: '脆壳分片数量', type: 'number', def: 36.0, step: 1, min: 12, max: 72, hint: '越大碎壳越细密、捏碎次数越多' },
         { key: 'shellThickness', label: '脆壳厚度 (SHELL_T)', type: 'number', def: 0.036, step: 0.002, min: 0.008, max: 0.12, hint: '调大像厚蜂蜡/巧克力脆皮，调小像薄糖霜' },
         { key: 'jagPrimary', label: '主断口锯齿幅度', type: 'number', def: 0.058, step: 0.004, min: 0, max: 0.15, hint: '调大裂口锯齿更夸张' },
         { key: 'jagSecondary', label: '次断口锯齿幅度', type: 'number', def: 0.032, step: 0.002, min: 0, max: 0.10, hint: '控制边缘细微锯齿感' },
-        { key: 'specPowCore', label: '内芯高光锐度', type: 'number', def: 24, step: 1, min: 2, max: 128, hint: '越大越油亮，越小越哑光面粉感' },
+        { key: 'specPowCore', label: '内芯高光锐度', type: 'number', def: 24.0, step: 1, min: 2, max: 128, hint: '越大越油亮，越小越哑光面粉感' },
         { key: 'specIntCore', label: '内芯高光强度', type: 'number', def: 0.24, step: 0.02, min: 0, max: 1.2, hint: '调大表面更湿润反光' },
-        { key: 'specPowShell', label: '脆壳高光锐度', type: 'number', def: 16, step: 1, min: 2, max: 128, hint: '高数值像玻璃糖衣釉面' },
+        { key: 'specPowShell', label: '脆壳高光锐度', type: 'number', def: 16.0, step: 1, min: 2, max: 128, hint: '高数值像玻璃糖衣釉面' },
         { key: 'specIntShell', label: '脆壳高光强度', type: 'number', def: 0.14, step: 0.02, min: 0, max: 1.2, hint: '调大脆壳反光更明显' },
-        { key: 'specPowOoze', label: '爆浆高光锐度', type: 'number', def: 48, step: 2, min: 4, max: 128, hint: '决定流心液滴亮泽度' },
+        { key: 'specPowOoze', label: '爆浆高光锐度', type: 'number', def: 48.0, step: 2, min: 4, max: 128, hint: '决定流心液滴亮泽度' },
         { key: 'specIntOoze', label: '爆浆高光强度', type: 'number', def: 0.65, step: 0.05, min: 0, max: 1.5, hint: '决定爆浆的油润光泽' },
         { key: 'softWrapCore', label: '内芯柔光包裹度', type: 'number', def: 0.55, step: 0.05, min: 0, max: 1, hint: '调大暗部更通透（奶油/硅胶感）' },
         { key: 'softWrapShell', label: '脆壳柔光包裹度', type: 'number', def: 0.42, step: 0.05, min: 0, max: 1, hint: '调小立体明暗对比更硬朗' },
-        { key: 'groundAO', label: '底部接触阴影强度', type: 'number', def: 0.22, step: 0.02, min: 0, max: 0.6, hint: '调大盘底接地阴影更深' },
-        { key: 'crumbCount', label: '碎屑飞散数量', type: 'number', def: 9, step: 1, min: 0, max: 24, hint: '单次剥壳飞出的碎屑颗粒数' },
+        { key: 'groundAO', label: '底部接触阴影强度', type: 'number', def: 0.2, step: 0.02, min: 0, max: 0.6, hint: '调大盘底接地阴影更深' },
+        { key: 'crumbCount', label: '碎屑飞散数量', type: 'number', def: 9.0, step: 1, min: 0, max: 24, hint: '单次剥壳飞出的碎屑颗粒数' },
         { key: 'crumbGravity', label: '碎屑重力加速度', type: 'number', def: 6.5, step: 0.5, min: 1, max: 15, hint: '调大碎屑坠落更快' },
         { key: 'oozeChance', label: '爆浆触发概率 (0~1)', type: 'number', def: 0.34, step: 0.02, min: 0, max: 1, hint: '0.34 = 34%，调高每次捏都狂爆浆' },
         { key: 'oozeSpeed', label: '爆浆滴落速度', type: 'number', def: 0.22, step: 0.02, min: 0.05, max: 0.6, hint: '调小更黏稠缓慢' },
@@ -78,13 +78,13 @@
       title: 'B. 表面糖粒 / 配料与五官参数',
       open: false,
       fields: [
-        { key: 'sprinkleCountPerPatch', label: '每片脆壳糖粒数', type: 'number', def: 2, step: 1, min: 0, max: 6, hint: '调大铺满全身，调小稀疏点缀' },
+        { key: 'sprinkleCountPerPatch', label: '每片脆壳糖粒数', type: 'number', def: 2.0, step: 1, min: 0, max: 6, hint: '调大铺满全身，调小稀疏点缀' },
         { key: 'sprinkleMinY', label: '糖粒最低分布高度 Y', type: 'number', def: -0.22, step: 0.04, min: -1, max: 0.8, hint: '调高仅顶面撒料，调低全身包裹' },
         { key: 'sprinkleScaleX', label: '糖粒长度 X', type: 'number', def: 0.056, step: 0.004, min: 0.01, max: 0.12, hint: '与 Y/Z 相等则变为圆珠珍珠糖' },
         { key: 'sprinkleScaleY', label: '糖粒厚度 Y', type: 'number', def: 0.019, step: 0.002, min: 0.005, max: 0.08, hint: '调扁更像杏仁薄片' },
         { key: 'sprinkleScaleZ', label: '糖粒宽度 Z', type: 'number', def: 0.022, step: 0.002, min: 0.005, max: 0.08, hint: '控制糖粒宽窄' },
         { key: 'sprinkleOffset', label: '糖粒悬浮偏移', type: 'number', def: 0.018, step: 0.002, min: 0, max: 0.06, hint: '调大更凸出，调小半嵌在蜡层内' },
-        { key: 'sprinkleSpecPow', label: '糖粒高光锐度', type: 'number', def: 44, step: 2, min: 4, max: 128, hint: '调高像亮晶晶硬糖，调低像哑光椰蓉' },
+        { key: 'sprinkleSpecPow', label: '糖粒高光锐度', type: 'number', def: 44.0, step: 2, min: 4, max: 128, hint: '调高像亮晶晶硬糖，调低像哑光椰蓉' },
         { key: 'sprinkleSpecInt', label: '糖粒高光强度', type: 'number', def: 0.55, step: 0.05, min: 0, max: 1.5, hint: '控制糖粒反光亮度' },
         { key: 'showFace', label: '显示五官总开关', type: 'checkbox', def: true, hint: '关闭则隐藏五官（写实面包风格）' },
         { key: 'eyeSpread', label: '眼睛横向间距 X', type: 'number', def: 0.27, step: 0.02, min: 0.08, max: 0.55, hint: '调大眼距更宽更呆萌' },
@@ -99,19 +99,19 @@
       title: 'C. 触感与物理形变手感参数',
       open: false,
       fields: [
-        { key: 'pressRadius', label: '按压影响半径', type: 'number', def: 0.68, step: 0.04, min: 0.2, max: 1.2, hint: '调大像大拇指整片按压，调小像指尖戳洞' },
-        { key: 'pressPushDown', label: '初按单次下陷力', type: 'number', def: 0.24, step: 0.02, min: 0.05, max: 0.6, hint: '调大极软海绵，调小扎实面团' },
-        { key: 'pressPushMove', label: '持续拖动下陷力', type: 'number', def: 0.075, step: 0.005, min: 0.01, max: 0.3, hint: '滑动揉捏时的持续凹陷力度' },
-        { key: 'maxIndent', label: '最大凹陷深度上限', type: 'number', def: 0.44, step: 0.02, min: 0.1, max: 0.65, hint: '过高可能穿模，建议 ≤0.5' },
-        { key: 'localStiffness', label: '局部回弹刚度', type: 'number', def: -88, step: 4, min: -180, max: -10, hint: '调至 -15~-25 呈慢回弹记忆海绵感' },
-        { key: 'localSmooth', label: '局部表面张力', type: 'number', def: 52, step: 4, min: 10, max: 120, hint: '调大坑边缘更圆滑，调小指印更清晰' },
-        { key: 'localDamping', label: '局部回弹阻尼', type: 'number', def: 6.5, step: 0.5, min: 1, max: 20, hint: '调大几乎不抖动（真面包慢回弹）' },
-        { key: 'squashSy', label: '整体压扁缩放系数', type: 'number', def: 0.30, step: 0.02, min: 0, max: 0.6, hint: '按下去整体压扁幅度' },
-        { key: 'squashSxz', label: '整体横向鼓出系数', type: 'number', def: 0.19, step: 0.02, min: 0, max: 0.5, hint: '按下去四周外扩鼓出幅度' },
-        { key: 'squashStiffness', label: '整体晃动刚度', type: 'number', def: -210, step: 10, min: -400, max: -40, hint: '刚度大+阻尼小 → Q 弹 Duang~' },
-        { key: 'squashDamping', label: '整体晃动阻尼', type: 'number', def: -9.2, step: 0.5, min: -30, max: -2, hint: '调大（如 -18）沉稳复位不乱晃' },
+        { key: 'pressRadius', label: '按压影响半径', type: 'number', def: 0.4, step: 0.04, min: 0.2, max: 1.2, hint: '调大像大拇指整片按压，调小像指尖戳洞' },
+        { key: 'pressPushDown', label: '初按单次下陷力', type: 'number', def: 0.14, step: 0.02, min: 0.05, max: 0.6, hint: '调大极软海绵，调小扎实面团' },
+        { key: 'pressPushMove', label: '持续拖动下陷力', type: 'number', def: 0.045, step: 0.005, min: 0.01, max: 0.3, hint: '滑动揉捏时的持续凹陷力度' },
+        { key: 'maxIndent', label: '最大凹陷深度上限', type: 'number', def: 0.28, step: 0.02, min: 0.1, max: 0.65, hint: '过高可能穿模，建议 ≤0.5' },
+        { key: 'localStiffness', label: '局部回弹刚度', type: 'number', def: -58, step: 4, min: -180, max: -10, hint: '调至 -15~-25 呈慢回弹记忆海绵感' },
+        { key: 'localSmooth', label: '局部表面张力', type: 'number', def: 24, step: 4, min: 10, max: 120, hint: '调大坑边缘更圆滑，调小指印更清晰' },
+        { key: 'localDamping', label: '局部回弹阻尼', type: 'number', def: 12, step: 0.5, min: 1, max: 20, hint: '调大几乎不抖动（真面包慢回弹）' },
+        { key: 'squashSy', label: '整体压扁缩放系数', type: 'number', def: 0.16, step: 0.02, min: 0, max: 0.6, hint: '按下去整体压扁幅度' },
+        { key: 'squashSxz', label: '整体横向鼓出系数', type: 'number', def: 0.1, step: 0.02, min: 0, max: 0.5, hint: '按下去四周外扩鼓出幅度' },
+        { key: 'squashStiffness', label: '整体晃动刚度', type: 'number', def: -170, step: 10, min: -400, max: -40, hint: '刚度大+阻尼小 → Q 弹 Duang~' },
+        { key: 'squashDamping', label: '整体晃动阻尼', type: 'number', def: -19.5, step: 0.5, min: -30, max: -2, hint: '调大（如 -18）沉稳复位不乱晃' },
         { key: 'patchHpMin', label: '脆壳最低硬度 HP', type: 'number', def: 0.85, step: 0.05, min: 0.2, max: 2.5, hint: '越大越需要反复重按才碎裂' },
-        { key: 'patchHpMax', label: '脆壳最高硬度 HP', type: 'number', def: 1.20, step: 0.05, min: 0.3, max: 3.0, hint: '碎裂节奏随机上限' },
+        { key: 'patchHpMax', label: '脆壳最高硬度 HP', type: 'number', def: 1.2, step: 0.05, min: 0.3, max: 3.0, hint: '碎裂节奏随机上限' },
         { key: 'rotateSpeed', label: '拖拽旋转灵敏度', type: 'number', def: 0.009, step: 0.001, min: 0.003, max: 0.02, hint: '调大转动更快' },
       ],
     },
@@ -123,13 +123,13 @@
         { key: 'stretchCoef', label: '拉伸/挤压形变系数', type: 'number', def: 0.68, step: 0.04, min: 0.1, max: 1.5, hint: '调大像拉丝麻薯，调小偏扎实面包' },
         { key: 'stretchMin', label: '挤压下限 scaleAlong', type: 'number', def: 0.62, step: 0.02, min: 0.3, max: 0.95, hint: '双指捏拢时的最小缩放比例' },
         { key: 'stretchMax', label: '拉伸上限 scaleAlong', type: 'number', def: 1.48, step: 0.04, min: 1.05, max: 2.2, hint: '双指拉开时的最大拉长比例' },
-        { key: 'stretchBaseDist', label: '双指灵敏度基准(px)', type: 'number', def: 105, step: 5, min: 40, max: 240, hint: '越小手指轻动就产生明显拉伸' },
+        { key: 'stretchBaseDist', label: '双指灵敏度基准(px)', type: 'number', def: 105.0, step: 5, min: 40, max: 240, hint: '越小手指轻动就产生明显拉伸' },
         { key: 'stretchClampMin', label: '最大挤压行程', type: 'number', def: -0.45, step: 0.05, min: -0.8, max: -0.1, hint: '负向限幅，防过度压扁' },
-        { key: 'stretchClampMax', label: '最大拉伸行程', type: 'number', def: 0.60, step: 0.05, min: 0.2, max: 1.2, hint: '正向限幅，防贴图撕裂' },
+        { key: 'stretchClampMax', label: '最大拉伸行程', type: 'number', def: 0.6, step: 0.05, min: 0.2, max: 1.2, hint: '正向限幅，防贴图撕裂' },
         { key: 'stretchAxisLerp', label: '轴向切换新权重', type: 'number', def: 0.28, step: 0.04, min: 0.05, max: 0.8, hint: '调大斜向切换更跟手' },
-        { key: 'stretchStiffness', label: '松手回弹刚度', type: 'number', def: -150, step: 10, min: -300, max: -30, hint: '调小（-60）极慢复位像记忆海绵' },
+        { key: 'stretchStiffness', label: '松手回弹刚度', type: 'number', def: -150.0, step: 10, min: -300, max: -30, hint: '调小（-60）极慢复位像记忆海绵' },
         { key: 'stretchDamping', label: '松手回弹阻尼', type: 'number', def: -17.5, step: 0.5, min: -35, max: -5, hint: '越大回弹越沉稳不抖动' },
-        { key: 'stretchCrackLvl1', label: '拉扯碎壳 1 档阈值', type: 'number', def: 0.20, step: 0.02, min: 0.05, max: 0.5, hint: '越小轻拉就咔嚓碎裂' },
+        { key: 'stretchCrackLvl1', label: '拉扯碎壳 1 档阈值', type: 'number', def: 0.2, step: 0.02, min: 0.05, max: 0.5, hint: '越小轻拉就咔嚓碎裂' },
         { key: 'stretchCrackLvl2', label: '拉扯碎壳 2 档阈值', type: 'number', def: 0.38, step: 0.02, min: 0.15, max: 0.8, hint: '重拉触发第二段剥壳' },
       ],
     },
@@ -138,9 +138,9 @@
       title: 'E. 程序化音效合成与震动反馈参数',
       open: false,
       fields: [
-        { key: 'audioCrackHeavyFreq', label: '大碎中心频段 (Hz)', type: 'number', def: 3300, step: 100, min: 800, max: 7000, hint: '越高越尖脆（玻璃糖衣），越低越厚实（饼干）' },
-        { key: 'audioCrackLightFreq', label: '轻裂中心频段 (Hz)', type: 'number', def: 3900, step: 100, min: 1000, max: 8000, hint: '控制轻微裂纹音色明亮度' },
-        { key: 'audioCrackBursts', label: '大碎连响次数', type: 'number', def: 3, step: 1, min: 1, max: 8, hint: '调大更有咔嚓嚓连环酥脆感' },
+        { key: 'audioCrackHeavyFreq', label: '大碎中心频段 (Hz)', type: 'number', def: 3300.0, step: 100, min: 800, max: 7000, hint: '越高越尖脆（玻璃糖衣），越低越厚实（饼干）' },
+        { key: 'audioCrackLightFreq', label: '轻裂中心频段 (Hz)', type: 'number', def: 3900.0, step: 100, min: 1000, max: 8000, hint: '控制轻微裂纹音色明亮度' },
+        { key: 'audioCrackBursts', label: '大碎连响次数', type: 'number', def: 3.0, step: 1, min: 1, max: 8, hint: '调大更有咔嚓嚓连环酥脆感' },
         { key: 'audioCrackQ', label: '脆裂共振峰 Q', type: 'number', def: 4.0, step: 0.2, min: 0.5, max: 12, hint: '越高越清脆有共鸣' },
         { key: 'audioSquishCooldown', label: '挤压音冷却(秒)', type: 'number', def: 0.11, step: 0.01, min: 0.03, max: 0.4, hint: '越小拖动时噗叽声越密集' },
         { key: 'vibrateLight', label: '轻裂震动强度', type: 'select', def: 'light', options: ['light', 'medium', 'heavy'], hint: 'wx.vibrateShort 类型' },
@@ -213,7 +213,7 @@
 
   function isCosOwnedUrl(url) {
     const base = (state.cos && state.cos.publicBaseUrl) || '';
-    return Boolean(url && base && url.startsWith(base));
+    return Boolean(url && base && url.startsWith(base.replace(/\/$/, '') + '/'));
   }
 
   function rgbToHex(arr) {
@@ -366,7 +366,7 @@
     if (!id) return;
     const cleanId = id.trim().toLowerCase().replace(/[^a-z0-9_]/g, '_');
     if (!cleanId) return;
-    if (prov.items.some((it) => it.id === cleanId)) {
+    if (state.draft.provinces.some(p => p.items.some(it => it.id === cleanId))) {
       return showToast('该主题 ID 已存在', true);
     }
     const name = prompt('请输入美食名称（如 冰糖葫芦）', cleanId) || cleanId;
@@ -417,6 +417,80 @@
     markDirty();
     renderAll();
     showToast(`已新增主题「${name}」，请记得保存草稿`);
+  }
+
+  // featureFlags is carried through draft, diff and publication by the v2 API.
+  const skySlots = [
+    ['plane', '飞机', 106, 53], ['sea', '海面', 520, 425],
+    ['cloud0', '云朵一', 240, 116], ['cloud1', '云朵二', 240, 116], ['cloud2', '云朵三', 240, 116],
+  ];
+  const citySlots = [
+    ['skyline', '城市天际线', 520, 240], ['river', '水面与岸线', 520, 300], ['verge', '跑道前景', 520, 145],
+  ];
+
+  function flightCards(id) {
+    const assets = state.draft.featureFlags?.flightAssets;
+    const values = (id ? assets?.cities?.[id] : assets?.common) || {};
+    const slots = id ? citySlots : skySlots;
+    return `<section class="card" id="flightCards">
+      <h3>${id ? '降落场景 · ' + esc(getSelectedProvince().name) : '通用飞行素材'}</h3>
+      <p class="field-hint">${id ? '三层配齐后启用城市景观。四川缺图时使用包内成都素材，其他城市回退到默认场景。' : '所有城市共用，留空时使用包内素材。'}
+        请按标注尺寸上传 PNG，保留透明区域。保存草稿并发布后，游戏重新启动时读取。</p>
+      <div class="asset-grid">${slots.map(([key,label,w,h]) =>
+        renderAssetCard({key,label,spec: w+'×'+h+' PNG',accept:'image/png'},values[key],'flight')
+          .replace('>删除</button>', '>解除引用</button>')).join('')}</div>
+    </section>`;
+  }
+
+  function bindFlightCards(id) {
+    const root = $('flightCards');
+    const draft = state.draft;
+    function update(key, value) {
+      const flags = draft.featureFlags ||= {};
+      const assets = flags.flightAssets ||= {};
+      const target = id ? ((assets.cities ||= {})[id] ||= {}) : (assets.common ||= {});
+      if (value) target[key] = value;
+      else delete target[key];
+      markDirty();
+      renderMain();
+    }
+    root.querySelectorAll('[data-slot-key]').forEach(el => {
+      const key = el.dataset.slotKey;
+      if (el.dataset.role === 'delete-asset') {
+        el.onclick = () => update(key, '');
+      } else if (el.dataset.role === 'url-input') {
+        el.placeholder = '上传 PNG 或粘贴 COS HTTPS 地址';
+        el.onchange = () => {
+          const value = el.value.trim();
+          if (value && !isCosOwnedUrl(value)) {
+            showToast('请使用当前 COS 存储桶的素材地址', true);
+            renderMain();
+            return;
+          }
+          update(key, value);
+        };
+      } else {
+        el.onchange = async () => {
+          const file = el.files[0];
+          if (!file) return;
+          el.disabled = true;
+          try {
+            const [, , w, h] = (id ? citySlots : skySlots).find(s => s[0] === key);
+            const img = new Image();
+            img.src = URL.createObjectURL(file);
+            try { await img.decode(); } finally { URL.revokeObjectURL(img.src); }
+            if (file.type !== 'image/png' || img.naturalWidth !== w || img.naturalHeight !== h) {
+              throw new Error('请上传 ' + w + '×' + h + ' 的 PNG 文件');
+            }
+            const res = await uploadFileToCos(file, id ? 'flight/cities/' + id : 'flight/common');
+            if (draft !== state.draft) throw new Error('草稿已更新，请重新选择素材');
+            update(key, res.url);
+            showToast('素材已上传，请保存草稿');
+          } catch (err) { showToast(err.message, true); }
+          finally { el.disabled = false; el.value = ''; }
+        };
+      }
+    });
   }
 
   function renderProvinceEditor() {
@@ -479,6 +553,7 @@
         </div>
       </div>
 
+      ${flightCards(prov.id)}
       <div class="card">
         <h3>本省答题题库 <button id="btnAddQuiz" class="btn-mini">+ 新增题目</button></h3>
         ${quizzesHtml || '<div class="field-hint">暂无题目，点击「+ 新增题目」添加。</div>'}
@@ -893,9 +968,10 @@
       <div class="panel-header">
         <div>
           <h2>⚙️ 公共设置与底盘库</h2>
-          <div class="panel-header-sub">控制流量主开关与跨主题复用底盘</div>
+          <div class="panel-header-sub">通用飞行素材、流量主开关与跨主题复用底盘</div>
         </div>
       </div>
+      ${flightCards()}
       <div class="card">
         <h3>微信流量主广告位开关</h3>
         <label class="switch-row" style="margin-bottom:12px;">
@@ -953,6 +1029,7 @@
   function bindProvinceEvents() {
     const prov = getSelectedProvince();
     if (!prov) return;
+    bindFlightCards(prov.id);
     const bindVal = (id, fn) => {
       const el = $(id);
       if (!el) return;
@@ -1020,6 +1097,7 @@
   }
 
   function bindGlobalEvents() {
+    bindFlightCards();
     const flags = state.draft.featureFlags || (state.draft.featureFlags = {});
     const en = $('gEnableAd');
     if (en) en.onchange = () => { flags.enableRewardedAd = en.checked; markDirty(); };
@@ -1155,7 +1233,8 @@
         } else if (ptype === 'select') {
           t.params[key] = el.value;
         } else {
-          t.params[key] = Number(el.value);
+          if (el.value === '') delete t.params[key];
+          else t.params[key] = Math.min(Number(el.max), Math.max(Number(el.min), Number(el.value)));
         }
         markDirty();
       };
@@ -1422,7 +1501,26 @@
     return String(v);
   }
 
+  function validateTravel(draft) {
+    const seen = new Set();
+    if (!draft.provinces?.length) return '请至少配置一个城市';
+    for (const p of draft.provinces) {
+      if (!p.items?.length || p.items[0].unlockType !== 'free') return p.name + ' 的首款捏捏应设为免费，供首次降落使用';
+      for (const entry of [p, ...p.items]) {
+        if (!/^[\w-]+$/.test(entry.id) || entry.id in Object.prototype || seen.has(entry.id)) return '无效或重复的 ID · ' + entry.id;
+        seen.add(entry.id);
+      }
+      if (p.items.some(i => i.unlockType === 'quiz') &&
+          !p.quizzes?.some(q => q.q?.trim() && q.options?.length === 3 && q.options.every(o => o.trim()) && [0,1,2].includes(q.answer))) {
+        return p.name + ' 需要至少一道完整的解锁题';
+      }
+    }
+    return '';
+  }
+
   async function publishDraft() {
+    const invalid = validateTravel(state.draft);
+    if (invalid) return showToast(invalid, true);
     if (state.dirty) {
       await saveDraft();
       if (state.dirty) return;
@@ -1466,7 +1564,7 @@
         bodyHtml += `<div class="diff-card" style="text-align:center;color:var(--muted);padding:24px;">当前草稿与线上 <code>themes/manifest.json</code> 完全一致，没有检测到变更。</div>`;
       } else {
         if (diff.flagChanges.length) {
-          bodyHtml += `<div class="diff-card"><div class="diff-card-head"><span class="diff-tag-mod">修改</span> 公共开关 (featureFlags)</div>${renderRows(diff.flagChanges)}</div>`;
+          bodyHtml += `<div class="diff-card"><div class="diff-card-head"><span class="diff-tag-mod">修改</span> 公共设置与飞行素材</div>${renderRows(diff.flagChanges)}</div>`;
         }
         diff.provinceDiffs.forEach((pd) => {
           const tag = pd.type === 'add' ? '<span class="diff-tag-add">新增城市</span>' : pd.type === 'remove' ? '<span class="diff-tag-del">删除城市</span>' : '<span class="diff-tag-mod">修改城市</span>';
