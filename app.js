@@ -426,6 +426,7 @@
     ['cloud0', '云朵一', 240, 116], ['cloud1', '云朵二', 240, 116], ['cloud2', '云朵三', 240, 116],
   ];
   const citySlots = [
+    ['room', '捏捏室内背景', 240, 520],
     ['skyline', '城市天际线', 520, 240], ['river', '水面与岸线', 520, 300], ['verge', '跑道前景', 520, 145],
   ];
 
@@ -434,8 +435,8 @@
     const values = (id ? assets?.cities?.[id] : assets?.common) || {};
     const slots = id ? citySlots : skySlots;
     return `<section class="card" id="flightCards">
-      <h3>${id ? '降落场景 · ' + esc(getSelectedProvince().name) : '通用飞行素材'}</h3>
-      <p class="field-hint">${id ? '三层配齐后启用城市景观。四川缺图时使用包内成都素材，其他城市回退到默认场景。' : '所有城市共用，留空时使用包内素材。'}
+      <h3>${id ? '捏捏背景与降落场景 · ' + esc(getSelectedProvince().name) : '通用飞行素材'}</h3>
+      <p class="field-hint">${id ? '本市所有捏捏共用一张室内背景。天际线、水面与跑道三层用于飞机降落。' : '所有城市共用，留空时使用包内素材。'}
         请按标注尺寸上传 PNG，保留透明区域。保存草稿并发布后，游戏重新启动时读取。</p>
       <div class="asset-grid">${slots.map(([key,label,w,h]) =>
         renderAssetCard({key,label,spec: w+'×'+h+' PNG',accept:'image/png'},values[key],'flight')
