@@ -345,7 +345,7 @@
     state.draft.provinces.push({
       id: cleanId,
       name: name.trim(),
-      cityTag: `${name.trim()} · 特色风味`,
+      city: name.trim(),
       welcome: `欢迎抵达 · ${name.trim()}`,
       accentColor: '#e59a24',
       bgTint: 'rgba(255, 238, 200, 0.14)',
@@ -548,7 +548,7 @@
         <h3>城市基本信息</h3>
         <div class="grid-2">
           <label class="field"><span>城市名称</span><input id="pName" type="text" value="${esc(prov.name)}" /></label>
-          <label class="field"><span>副标题标签</span><input id="pTag" type="text" value="${esc(prov.cityTag)}" /></label>
+          <label class="field"><span>城市名（用于「四川·成都」等显示）</span><input id="pCity" type="text" value="${esc(prov.city || '')}" /></label>
           <label class="field"><span>飞行抵达欢迎语</span><input id="pWelcome" type="text" value="${esc(prov.welcome)}" /></label>
           <label class="field"><span>主题强调色</span><input id="pAccent" type="color" value="${esc(prov.accentColor || '#e59a24')}" style="height:36px;padding:2px;" /></label>
           <label class="field" style="grid-column:1/-1;"><span>背景暖色叠加 (rgba)</span><input id="pBgTint" type="text" value="${esc(prov.bgTint || '')}" /></label>
@@ -1041,7 +1041,7 @@
         ${route.map((p, i) => `
           <div class="audio-row" data-stop="${i}">
             <span class="pill ${i ? 'pill-muted' : 'pill-ok'}">第 ${i + 1} 站</span>
-            <div class="stop-title"><strong>${esc(p.name)}</strong><div class="field-hint">${esc(p.cityTag)}</div></div>
+            <div class="stop-title"><strong>${esc(p.name)}</strong><div class="field-hint">${esc(p.city || '')}</div></div>
             <button class="btn-mini" data-move="first" ${i ? '' : 'disabled'}>设为首站</button>
             <button class="btn-mini" data-move="up" ${i ? '' : 'disabled'}>↑ 上移</button>
             <button class="btn-mini" data-move="down" ${i === route.length - 1 ? 'disabled' : ''}>↓ 下移</button>
@@ -1097,7 +1097,7 @@
       };
     };
     bindVal('pName', (v) => (prov.name = v));
-    bindVal('pTag', (v) => (prov.cityTag = v));
+    bindVal('pCity', (v) => (prov.city = v));
     bindVal('pWelcome', (v) => (prov.welcome = v));
     bindVal('pAccent', (v) => (prov.accentColor = v));
     bindVal('pBgTint', (v) => (prov.bgTint = v));
