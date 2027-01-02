@@ -272,4 +272,192 @@
       dispose() { alive = false; },
     };
   };
+
+  // Capture a 256x256 transparent PNG snapshot composing:
+  // .glb model + outer sugar-shell texture (triplanar) + 3D sprinkles + face sticker
+  window.captureComposedSnapshot = async function captureComposedSnapshot(opts = {}) {
+    const {
+      modelUrl,
+      shellTexUrl,
+      faceUrl,
+      rimColor = [0.76, 0.48, 0.14],
+      showSprinkles = false,
+      size = 256,
+    } = opts;
+    if (!modelUrl) throw new Error('请先配置 3D 捏捏本体 (.glb)');
+
+    const apiBase = window.CMS_API_BASE || '';
+    const token = localStorage.getItem('cms_token') || '';
+    const fetchUrl = /^https?:\/\//i.test(modelUrl)
+      ? `${apiBase}/api/proxy-glb?url=${encodeURIComponent(modelUrl)}`
+      : modelUrl;
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    const res = await fetch(fetchUrl, { credentials: 'include', headers });
+    if (!res.ok) throw new Error(`下载模型失败 (HTTP ${res.status})`);
+    const geo = parseGLB(await res.arrayBuffer());
+
+    // Normalize & center mesh
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (let i = 0; i < geo.positions.length; i += 3) {
+      const x = geo.positions[i], y = geo.positions[i + 1], z = geo.positions[i + 2];
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+      if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+    }
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, cz = (minZ + maxZ) / 2;
+    const maxSpan = Math.max(maxX - minX, maxY - minY, maxZ - minZ, 0.001);
+    const scale = 2.0 / maxSpan;
+    const normPos = new Float32Array(geo.positions.length);
+    for (let i = 0; i < geo.positions.length; i += 3) {
+      normPos[i] = (geo.positions[i] - cx) * scale;
+      normPos[i + 1] = (geo.positions[i + 1] - cy) * scale;
+      normPos[i + 2] = (geo.positions[i + 2] - cz) * scale;
+    }
+
+    const loadImgSafe = (src) => new Promise((resolve) => {
+      if (!src) return resolve(null);
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+    const [shellImg, faceImg] = await Promise.all([loadImgSafe(shellTexUrl), loadImgSafe(faceUrl)]);
+
+    const glCanvas = document.createElement('canvas');
+    glCanvas.width = size;
+    glCanvas.height = size;
+    const gl = glCanvas.getContext('webgl', { antialias: true, alpha: true, preserveDrawingBuffer: true });
+    if (!gl) throw new Error('浏览器不支持 WebGL');
+
+    const vs = compileShader(gl, gl.VERTEX_SHADER, `
+      attribute vec3 aPos;
+      attribute vec3 aNorm;
+      uniform mat4 uVP;
+      varying vec3 vN;
+      varying vec3 vP;
+      void main() {
+        vN = normalize(aNorm);
+        vP = aPos;
+        gl_Position = uVP * vec4(aPos, 1.0);
+      }
+    `);
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, `
+      precision mediump float;
+      varying vec3 vN;
+      varying vec3 vP;
+      uniform vec3 uEye;
+      uniform vec3 uColor;
+      uniform sampler2D uTex;
+      uniform float uUseTex;
+      void main() {
+        vec3 N = normalize(vN);
+        vec3 V = normalize(uEye - vP);
+        vec3 L1 = normalize(vec3(-0.5, 0.85, 0.75));
+        vec3 L2 = normalize(vec3(0.5, -0.4, 0.45));
+        vec3 base = uColor;
+        if (uUseTex > 0.5) {
+          vec3 b = pow(abs(N), vec3(4.0));
+          b /= max(b.x + b.y + b.z, 0.0001);
+          vec3 tx = texture2D(uTex, fract(vP.zy * 0.45 + 0.5)).rgb;
+          vec3 ty = texture2D(uTex, fract(vP.xz * 0.45 + 0.5)).rgb;
+          vec3 tz = texture2D(uTex, fract(vP.xy * 0.45 + 0.5)).rgb;
+          base = tx * b.x + ty * b.y + tz * b.z;
+        }
+        float d1 = max(dot(N, L1) * 0.65 + 0.35, 0.0);
+        float d2 = max(dot(N, L2), 0.0) * 0.22;
+        vec3 H = normalize(L1 + V);
+        float spec = pow(max(dot(N, H), 0.0), 26.0) * 0.30;
+        float rim = pow(1.0 - max(dot(N, V), 0.0), 2.4) * 0.16;
+        vec3 col = base * (0.38 + 0.70 * d1 + d2) + vec3(1.0, 0.96, 0.88) * (spec + rim);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `);
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    const posBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, normPos, gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+
+    const normBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, geo.normals, gl.STATIC_DRAW);
+    const aNorm = gl.getAttribLocation(prog, 'aNorm');
+    gl.enableVertexAttribArray(aNorm);
+    gl.vertexAttribPointer(aNorm, 3, gl.FLOAT, false, 0, 0);
+
+    const idxBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, geo.indices, gl.STATIC_DRAW);
+
+    let useTex = 0.0;
+    if (shellImg) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, shellImg);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      useTex = 1.0;
+    }
+
+    gl.viewport(0, 0, size, size);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+
+    const eye = [0.42, 0.72, 3.1];
+    const vp = mat4Mul(mat4Perspective((38 * Math.PI) / 180, 1, 0.1, 20), mat4LookAt(eye, [0, 0, 0], [0, 1, 0]));
+    gl.uniformMatrix4fv(gl.getUniformLocation(prog, 'uVP'), false, vp);
+    gl.uniform3fv(gl.getUniformLocation(prog, 'uEye'), eye);
+    gl.uniform3fv(gl.getUniformLocation(prog, 'uColor'), rimColor);
+    gl.uniform1f(gl.getUniformLocation(prog, 'uUseTex'), useTex);
+    gl.drawElements(gl.TRIANGLES, geo.indices.length, gl.UNSIGNED_SHORT, 0);
+
+    // Composite onto 2D canvas with optional 3D sprinkles & face sticker decal
+    const out = document.createElement('canvas');
+    out.width = size;
+    out.height = size;
+    const octx = out.getContext('2d');
+    octx.drawImage(glCanvas, 0, 0);
+
+    if (showSprinkles) {
+      const palette = ['#ff85a2', '#ffd166', '#5ec8f2', '#70e094', '#ff9b54', '#fffdf5'];
+      const spots = [
+        [0.34, 0.28, -0.3], [0.45, 0.24, 0.4], [0.58, 0.26, -0.6], [0.68, 0.31, 0.25],
+        [0.27, 0.37, 0.5],  [0.39, 0.34, -0.2], [0.51, 0.33, 0.7],  [0.63, 0.36, -0.4],
+        [0.73, 0.41, 0.1],  [0.31, 0.46, -0.5], [0.44, 0.41, 0.3],  [0.57, 0.43, -0.2],
+        [0.66, 0.47, 0.6],  [0.36, 0.52, 0.2],  [0.49, 0.30, -0.8], [0.62, 0.29, 0.9],
+      ];
+      spots.forEach(([sx, sy, rot], i) => {
+        octx.save();
+        octx.translate(sx * size, sy * size);
+        octx.rotate(rot);
+        octx.fillStyle = palette[i % palette.length];
+        octx.beginPath();
+        octx.roundRect(-7, -2.8, 14, 5.6, 2.8);
+        octx.fill();
+        octx.fillStyle = 'rgba(255,255,255,0.45)';
+        octx.fillRect(-4, -1.6, 8, 1.5);
+        octx.restore();
+      });
+    }
+
+    if (faceImg) {
+      const fw = size * 0.44;
+      const fh = fw * (faceImg.height / Math.max(1, faceImg.width));
+      octx.drawImage(faceImg, (size - fw) / 2, size * 0.53 - fh / 2, fw, fh);
+    }
+
+    return out.toDataURL('image/png');
+  };
 })();

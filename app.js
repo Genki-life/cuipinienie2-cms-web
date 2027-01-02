@@ -733,6 +733,11 @@
             <input type="file" accept="${esc(slot.accept || '.glb')}" style="display:none;" ${dataAttr} data-role="file-upload" data-kind="${kind}" />
           </label>
           ${
+            slot.key === 'thumbnail'
+              ? `<button type="button" class="btn btn-primary" style="padding:5px 10px;font-size:12px;" data-role="gen-snapshot">生成合成快照</button>`
+              : ''
+          }
+          ${
             currentVal
               ? `<button class="btn btn-danger" style="padding:5px 10px;font-size:12px;" ${dataAttr} data-role="delete-asset">删除</button>`
               : ''
@@ -1452,6 +1457,44 @@
         playDefaultSynth(btn.getAttribute('data-synth-play'), btn.getAttribute('data-synth-variant'), t.params || {});
       };
     });
+
+    // Auto-generate composed 3D + sugar shell + sprinkles + face snapshot -> upload directly to COS
+    const snapBtn = document.querySelector('[data-role="gen-snapshot"]');
+    if (snapBtn) {
+      snapBtn.onclick = async () => {
+        if (!t.squishyModel) return showToast('请先配置 3D 捏捏本体 (.glb)', true);
+        snapBtn.disabled = true;
+        snapBtn.textContent = '合成中...';
+        try {
+          const dataUrl = await window.captureComposedSnapshot({
+            modelUrl: resolvePreviewUrl(t.squishyModel),
+            shellTexUrl: resolvePreviewUrl(t.matcapShell),
+            faceUrl: resolvePreviewUrl(t.faceSticker),
+            rimColor: t.rimColor || [0.76, 0.48, 0.14],
+            showSprinkles: Boolean(t.showSprinkles),
+            size: 256,
+          });
+          const uploaded = await api('/api/upload', {
+            method: 'POST',
+            body: JSON.stringify({
+              filename: `${item.id}_snap.png`,
+              folder: 'v2_thumbs',
+              contentType: 'image/png',
+              dataBase64: dataUrl,
+            }),
+          });
+          t.thumbnail = uploaded.url;
+          markDirty();
+          renderMain();
+          showToast(`已生成并上传完整合成快照 (${(uploaded.size / 1024).toFixed(1)} KB)`);
+        } catch (err) {
+          showToast(`生成快照失败：${err.message}`, true);
+        } finally {
+          snapBtn.disabled = false;
+          snapBtn.textContent = '生成合成快照';
+        }
+      };
+    }
 
     bindPreview3DButtons();
   }
